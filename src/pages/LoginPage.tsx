@@ -17,8 +17,14 @@ export default function LoginPage() {
       }) // string boot dto 필드명에 맞게 수정
     });
     if (res.ok) {
-      const data= await res.json();
-      
+      const data = await res.json();
+      const token = data.accessToken || data.token
+      if (token) {
+        localStorage.setItem('accessToken', token)
+      }
+      if (data.refreshToken) {
+        localStorage.setItem('refreshToken', data.refreshToken)
+      }
       navigate('/dashboard')
     } else {
       setError('아이디 또는 비밀번호가 올바르지 않습니다.')
