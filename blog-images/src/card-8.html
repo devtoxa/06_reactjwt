@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>정리하면 3단 구조</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="inner">
+    <div class="top">
+      <div class="brand"><span class="dot"></span>REACT JWT</div>
+      <div class="meta">SUMMARY</div>
+    </div>
+
+    <div class="kicker">SUMMARY</div>
+    <h1>정리하면 3단 구조</h1>
+    <p class="sub">저장 → 첨부 → 확인</p>
+
+    <div class="layers">
+      <div class="layer">
+        <div class="lnum">1</div>
+        <div class="lbody">
+          <b>저장</b>
+          <span>accessToken → localStorage</span>
+        </div>
+      </div>
+      <div class="layer">
+        <div class="lnum">2</div>
+        <div class="lbody">
+          <b>첨부</b>
+          <span>Authorization: Bearer</span>
+        </div>
+      </div>
+      <div class="layer">
+        <div class="lnum">3</div>
+        <div class="lbody">
+          <b>확인</b>
+          <span>GET /api/auth/me</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b>4</b><span>화면</span></div>
+      <div class="stat"><b>1</b><span>공통 함수</span></div>
+      <div class="stat"><b>2</b><span>저장 키</span></div>
+    </div>
+
+    <div class="footer">
+      <span>단순하게 유지한 덕에 흐름을 따라가기 쉬웠습니다</span>
+      <span class="mono">React JWT</span>
+    </div>
+  </div>
+</body>
+</html>

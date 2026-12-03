@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>401 응답은 한 곳에서 처리</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="inner">
+    <div class="top">
+      <div class="brand"><span class="dot"></span>REACT JWT</div>
+      <div class="meta">fetchWithAuth</div>
+    </div>
+
+    <div class="kicker">ERROR HANDLING</div>
+    <h1>401 응답은 한 곳에서 처리</h1>
+    <p class="sub">토큰을 지우고 로그인 화면으로 되돌리는 흐름입니다</p>
+
+    <div class="err-scene">
+      <div class="request mono">GET /api/auth/me</div>
+      <div class="arrow-h coral"></div>
+      <div class="badge401">401</div>
+      <div class="arrow-h coral"></div>
+      <div class="action card-box">
+        <b>토큰 삭제</b>
+        <span>localStorage 비우기</span>
+      </div>
+    </div>
+
+    <div class="loop">
+      <div class="loop-chip">&#8634; 로그인 화면으로 이동</div>
+    </div>
+
+    <div class="callout">
+      페이지마다 401 처리를 따로 넣으면 빠뜨리기 쉽습니다. 공통 함수에서 한 번만 처리하고, 실패한 요청은 로그인 화면으로 되돌리는 편이 안전합니다.
+    </div>
+
+    <div class="footer">
+      <span>만료된 토큰은 저장소에서 지웁니다</span>
+      <span class="mono">401 Unauthorized</span>
+    </div>
+  </div>
+</body>
+</html>

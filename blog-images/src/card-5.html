@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>회원가입의 검증 2단계</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .vflow { margin-top: 30px; }
+  .vbody { padding-bottom: 22px; }
+  .vtitle { font-size: 19px; }
+</style>
+</head>
+<body>
+  <div class="inner">
+    <div class="top">
+      <div class="brand"><span class="dot"></span>REACT JWT</div>
+      <div class="meta">SignupPage.tsx</div>
+    </div>
+
+    <div class="kicker">SIGN UP</div>
+    <h1>회원가입의 검증 2단계</h1>
+    <p class="sub">서버로 보내기 전에 클라이언트가 먼저 확인합니다</p>
+
+    <div class="vflow">
+      <div class="vrow">
+        <div class="vrail"><div class="vicon">&#8801;</div><div class="vline"></div></div>
+        <div class="vbody">
+          <div class="vtitle">입력값</div>
+          <div class="vtext">이름 · 이메일 · 비밀번호 · 비밀번호 확인</div>
+        </div>
+      </div>
+
+      <div class="vrow">
+        <div class="vrail"><div class="vicon teal">&#10003;</div><div class="vline"></div></div>
+        <div class="vbody">
+          <div class="vtitle">1차 검증 · 비밀번호 8자 이상</div>
+          <div class="vtext">8자 미만이면 요청을 보내지 않습니다</div>
+        </div>
+      </div>
+
+      <div class="vrow">
+        <div class="vrail"><div class="vicon teal">&#10003;</div><div class="vline"></div></div>
+        <div class="vbody">
+          <div class="vtitle">2차 검증 · 비밀번호 확인 일치</div>
+          <div class="vtext">두 값이 다르면 즉시 중단합니다</div>
+        </div>
+      </div>
+
+      <div class="vrow">
+        <div class="vrail"><div class="vicon blue">&#8593;</div><div class="vline"></div></div>
+        <div class="vbody">
+          <div class="vtitle">POST /api/auth/signup</div>
+          <div class="vtext">통과한 경우에만 loading을 켜고 요청합니다</div>
+        </div>
+      </div>
+
+      <div class="vrow">
+        <div class="vrail"><div class="vicon">&#8594;</div></div>
+        <div class="vbody" style="padding-bottom:0">
+          <div class="vtitle">성공 → /login (replace)</div>
+          <div class="vtext">실패 → message 또는 error 필드를 표시합니다</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>finally에서 loading을 되돌려 버튼을 다시 활성화합니다</span>
+      <span class="mono">8자 · 일치</span>
+    </div>
+  </div>
+</body>
+</html>

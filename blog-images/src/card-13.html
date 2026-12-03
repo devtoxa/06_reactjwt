@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>마이페이지 요청의 전체 시퀀스</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  h1 { font-size: 46px; }
+</style>
+</head>
+<body>
+  <div class="inner">
+    <div class="top">
+      <div class="brand"><span class="dot"></span>FULL STACK</div>
+      <div class="meta">GET /api/auth/me</div>
+    </div>
+
+    <div class="kicker">SEQUENCE</div>
+    <h1>마이페이지 요청의 전체 시퀀스</h1>
+    <p class="sub">Bearer 토큰이 JwtFilter를 지나 사용자로 복원됩니다</p>
+
+    <div class="seq" style="height:500px">
+      <div class="lane" style="left:0;width:25%">
+        <div class="lane-head">React<span>DashboardPage</span></div>
+        <div class="life"></div>
+      </div>
+      <div class="lane" style="left:25%;width:25%">
+        <div class="lane-head">Spring<span>JwtFilter · Controller</span></div>
+        <div class="life"></div>
+      </div>
+      <div class="lane" style="left:50%;width:25%">
+        <div class="lane-head">UserDetails<span>CustomUserDetailService</span></div>
+        <div class="life"></div>
+      </div>
+      <div class="lane" style="left:75%;width:25%">
+        <div class="lane-head">MySQL<span>reactdb</span></div>
+        <div class="life"></div>
+      </div>
+
+      <div class="msg" style="left:12.5%;width:25%;top:72px">
+        <div class="mline"></div>
+        <div class="mlabel">GET /me + Bearer</div>
+      </div>
+
+      <div class="selfnote" style="left:38.5%;top:112px">
+        <span class="mono">validateToken → getEmail</span>
+      </div>
+
+      <div class="msg" style="left:37.5%;width:25%;top:165px">
+        <div class="mline"></div>
+        <div class="mlabel">loadUserByUsername</div>
+      </div>
+      <div class="msg" style="left:62.5%;width:25%;top:220px">
+        <div class="mline"></div>
+        <div class="mlabel">SELECT usertbl</div>
+      </div>
+      <div class="msg reverse resp" style="left:62.5%;width:25%;top:275px">
+        <div class="mline"></div>
+        <div class="mlabel">User</div>
+      </div>
+      <div class="msg reverse resp" style="left:37.5%;width:25%;top:330px">
+        <div class="mline"></div>
+        <div class="mlabel">UserDetails</div>
+      </div>
+
+      <div class="selfnote" style="left:38.5%;top:368px">
+        <span class="mono">SecurityContext 저장</span>
+      </div>
+
+      <div class="msg reverse resp" style="left:12.5%;width:25%;top:424px">
+        <div class="mline"></div>
+        <div class="mlabel">200 · 현재 사용자 email</div>
+      </div>
+
+      <div class="selfnote blue" style="left:13%;top:462px">
+        <span class="mono">res.text() → setUserInfo → 렌더</span>
+      </div>
+    </div>
+
+    <div class="seq-fail">토큰이 없거나 만료되면 principal이 null이 되어 500이 나고, 프론트는 !res.ok를 보고 /login으로 이동합니다</div>
+
+    <div class="footer">
+      <span>인증이 끝나기 전에는 “인증 확인 중...”만 표시합니다</span>
+      <span class="mono">STATELESS · 30 min</span>
+    </div>
+  </div>
+</body>
+</html>

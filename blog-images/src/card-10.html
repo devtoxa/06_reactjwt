@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>회원가입과 로그인의 서버 분기</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  h1 { font-size: 44px; }
+</style>
+</head>
+<body>
+  <div class="inner">
+    <div class="top">
+      <div class="brand"><span class="dot"></span>SPRING SECURITY</div>
+      <div class="meta">AuthService.java</div>
+    </div>
+
+    <div class="kicker">AUTH SERVICE</div>
+    <h1>회원가입과 로그인의 서버 분기</h1>
+    <p class="sub">같은 /api/auth 아래에서 저장과 발급이 갈립니다</p>
+
+    <div class="lanes">
+      <div class="lane">
+        <div class="lane-head">
+          <span class="lane-tag">SIGN UP</span>
+          <b>회원가입</b>
+          <span class="mono">POST /api/auth/signup</span>
+        </div>
+        <div class="lane-steps">
+          <div class="lstep">
+            <i>1</i>
+            <div><b>이메일 중복 확인</b><span>existsByEmail</span></div>
+          </div>
+          <div class="lstep">
+            <i>2</i>
+            <div><b>비밀번호 해시</b><span>BCrypt encode</span></div>
+          </div>
+          <div class="lstep">
+            <i>3</i>
+            <div><b>사용자 저장</b><span>User(ROLE_USER) → usertbl</span></div>
+          </div>
+          <div class="lstep">
+            <i>4</i>
+            <div><b>응답</b><span>200 · 회원 가입 완료</span></div>
+          </div>
+        </div>
+        <div class="lane-result">중복이면 IllegalArgumentException</div>
+      </div>
+
+      <div class="lane login">
+        <div class="lane-head">
+          <span class="lane-tag">LOG IN</span>
+          <b>로그인</b>
+          <span class="mono">POST /api/auth/login</span>
+        </div>
+        <div class="lane-steps">
+          <div class="lstep">
+            <i>1</i>
+            <div><b>이메일 조회</b><span>findByEmail</span></div>
+          </div>
+          <div class="lstep">
+            <i>2</i>
+            <div><b>비밀번호 대조</b><span>passwordEncoder.matches</span></div>
+          </div>
+          <div class="lstep">
+            <i>3</i>
+            <div><b>토큰 생성</b><span>subject=email · claim=role</span></div>
+          </div>
+          <div class="lstep">
+            <i>4</i>
+            <div><b>응답</b><span>TokenResponse(accessToken)</span></div>
+          </div>
+        </div>
+        <div class="lane-result">HS256 서명 · 만료 30분</div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>JwtUtil.createToken이 이메일과 권한을 담아 서명합니다</span>
+      <span class="mono">1800000ms</span>
+    </div>
+  </div>
+</body>
+</html>

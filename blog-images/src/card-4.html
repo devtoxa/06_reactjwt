@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>로그인 성공 뒤에 벌어지는 일</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="inner">
+    <div class="top">
+      <div class="brand"><span class="dot"></span>REACT JWT</div>
+      <div class="meta">LoginPage.tsx</div>
+    </div>
+
+    <div class="kicker">LOGIN</div>
+    <h1>로그인 성공 뒤에<br>벌어지는 일</h1>
+    <p class="sub">POST /api/auth/login → /dashboard</p>
+
+    <div class="login-flow">
+      <div class="form-card card-box">
+        <div class="field">email</div>
+        <div class="field">password</div>
+        <div class="btn">로그인</div>
+      </div>
+
+      <div class="arrow-h"></div>
+
+      <div class="token-card card-box">
+        <svg width="38" height="38" viewBox="0 0 74 74" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="22" cy="26" r="15" stroke="#0D9488" stroke-width="5"/>
+          <circle cx="22" cy="26" r="5" fill="#14B8A6"/>
+          <path d="M33 37L62 66" stroke="#0D9488" stroke-width="5" stroke-linecap="round"/>
+          <path d="M50 54L58 46M58 62L66 54" stroke="#0D9488" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+        <div class="mono">accessToken</div>
+        <div class="tiny">+ refreshToken</div>
+      </div>
+
+      <div class="arrow-h"></div>
+
+      <div class="store-card card-box">
+        <div class="safe-icon">&#9635;</div>
+        <div class="mono">localStorage</div>
+      </div>
+    </div>
+
+    <div class="nav-note">
+      <span class="mono">navigate('/dashboard')</span> 로 이동
+    </div>
+
+    <div class="footer">
+      <span>실패하면 “아이디 또는 비밀번호가 올바르지 않습니다.” 한 문장만 표시</span>
+      <span class="mono">401 / 500 구분 없음</span>
+    </div>
+  </div>
+</body>
+</html>

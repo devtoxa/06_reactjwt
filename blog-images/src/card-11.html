@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>프론트와 백엔드를 연결하면</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  h1 { font-size: 46px; }
+</style>
+</head>
+<body>
+  <div class="inner">
+    <div class="top">
+      <div class="brand"><span class="dot"></span>FULL STACK</div>
+      <div class="meta">06_reactjwt → nextjwt_server</div>
+    </div>
+
+    <div class="kicker">CONNECTION</div>
+    <h1>프론트와 백엔드를 연결하면</h1>
+    <p class="sub">fetchWithAuth의 요청이 JwtFilter를 지나 사용자로 복원됩니다</p>
+
+    <div class="integ">
+      <div class="side card-box">
+        <span class="side-tag">FRONTEND</span>
+        <b>React 06_reactjwt</b>
+        <span class="mono">fetchWithAuth</span>
+      </div>
+      <div class="bridge">
+        <div class="bline"></div>
+        <span class="chip blue mono">/api/auth/*</span>
+        <div class="bline"></div>
+      </div>
+      <div class="side card-box">
+        <span class="side-tag">BACKEND</span>
+        <b>Spring Boot</b>
+        <span class="mono">nextjwt_server</span>
+      </div>
+    </div>
+
+    <table class="map">
+      <thead>
+        <tr><th>프론트 동작</th><th>엔드포인트</th><th>백엔드 처리</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>회원가입</td>
+          <td class="mono">POST /signup</td>
+          <td>AuthService → usertbl</td>
+        </tr>
+        <tr>
+          <td>로그인</td>
+          <td class="mono">POST /login</td>
+          <td>JwtUtil → accessToken</td>
+        </tr>
+        <tr>
+          <td>내 정보</td>
+          <td class="mono">GET /me</td>
+          <td>JwtFilter → SecurityContext</td>
+        </tr>
+        <tr class="miss">
+          <td>로그아웃</td>
+          <td class="mono">POST /logout</td>
+          <td>매핑 없음 · 404</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="handoff">
+      <span class="chip teal mono">accessToken</span>
+      <span class="harrow">→</span>
+      <span class="chip">localStorage</span>
+      <span class="harrow">→</span>
+      <span class="chip blue mono">Authorization: Bearer</span>
+    </div>
+
+    <div class="footer">
+      <span>Vite 개발 서버는 3000번 포트에서 /api를 8080으로 프록시합니다</span>
+      <span class="mono">1 token · 30 min</span>
+    </div>
+  </div>
+</body>
+</html>

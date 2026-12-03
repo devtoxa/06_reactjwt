@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>로그인 한 번의 전체 시퀀스</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  h1 { font-size: 46px; }
+</style>
+</head>
+<body>
+  <div class="inner">
+    <div class="top">
+      <div class="brand"><span class="dot"></span>FULL STACK</div>
+      <div class="meta">POST /api/auth/login</div>
+    </div>
+
+    <div class="kicker">SEQUENCE</div>
+    <h1>로그인 한 번의 전체 시퀀스</h1>
+    <p class="sub">React에서 시작한 요청이 MySQL을 거쳐 토큰으로 돌아옵니다</p>
+
+    <div class="seq">
+      <div class="lane" style="left:0;width:25%">
+        <div class="lane-head">React<span>LoginPage</span></div>
+        <div class="life"></div>
+      </div>
+      <div class="lane" style="left:25%;width:25%">
+        <div class="lane-head">Spring<span>JwtFilter · Controller</span></div>
+        <div class="life"></div>
+      </div>
+      <div class="lane" style="left:50%;width:25%">
+        <div class="lane-head">AuthService<span>@Service</span></div>
+        <div class="life"></div>
+      </div>
+      <div class="lane" style="left:75%;width:25%">
+        <div class="lane-head">MySQL<span>reactdb</span></div>
+        <div class="life"></div>
+      </div>
+
+      <div class="msg" style="left:12.5%;width:25%;top:72px">
+        <div class="mline"></div>
+        <div class="mlabel">POST /api/auth/login</div>
+      </div>
+      <div class="msg" style="left:37.5%;width:25%;top:127px">
+        <div class="mline"></div>
+        <div class="mlabel">findByEmail(email)</div>
+      </div>
+      <div class="msg" style="left:62.5%;width:25%;top:182px">
+        <div class="mline"></div>
+        <div class="mlabel">SELECT usertbl</div>
+      </div>
+      <div class="msg reverse resp" style="left:62.5%;width:25%;top:237px">
+        <div class="mline"></div>
+        <div class="mlabel">User</div>
+      </div>
+      <div class="msg reverse resp" style="left:37.5%;width:25%;top:292px">
+        <div class="mline"></div>
+        <div class="mlabel">matches(raw, hash)</div>
+      </div>
+
+      <div class="selfnote" style="left:38.5%;top:330px">
+        <span class="mono">createToken(email, ROLE_USER)</span> · 30분
+      </div>
+
+      <div class="msg reverse resp" style="left:12.5%;width:25%;top:386px">
+        <div class="mline"></div>
+        <div class="mlabel">200 {accessToken}</div>
+      </div>
+
+      <div class="selfnote blue" style="left:13%;top:426px">
+        <span class="mono">localStorage.setItem('accessToken')</span>
+      </div>
+      <div class="selfnote blue" style="left:13%;top:476px">
+        <span class="mono">navigate('/dashboard')</span>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>로그인 요청에는 토큰이 없으므로 JwtFilter를 인증 없이 통과합니다</span>
+      <span class="mono">1 request · 1 token</span>
+    </div>
+  </div>
+</body>
+</html>
