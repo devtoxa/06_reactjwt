@@ -32,7 +32,7 @@ export default function LoginPage() {
     }
   }
   return (
-  <div className="max-w-sm mx-auto mt-20 p-6 border rounded-lg shadow-sm">
+  <div className="max-w-sm mx-auto mt-20 p-6 border rounded-lg shadow-sm ">
     <h1 className="text-2xl font-bold mb-6">로그인</h1>
 
     <form  onSubmit={handleSumit} className="flex flex-col gap-4">
